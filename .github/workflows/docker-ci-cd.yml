@@ -39,7 +39,7 @@ jobs:
           severity: HIGH,CRITICAL
 
       - name: Scan Frontend with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ghcr.io/fariha-wasim/full-mern-frontend:latest
           format: table
