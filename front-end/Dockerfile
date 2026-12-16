@@ -9,6 +9,9 @@ RUN npm install
 
 COPY . .
 
+ARG VITE_SERVER_HOSTNAME
+ENV VITE_SERVER_HOSTNAME=$VITE_SERVER_HOSTNAME
+
 RUN npm run build
 
 FROM nginx:alpine
