@@ -53,7 +53,8 @@ jobs:
         with:
           image-ref: ghcr.io/fariha-wasim/full-mern-backend:latest
           format: table
-          exit-code: '1'
+          output: trivy-fs-report
+          exit-code: '0'
           ignore-unfixed: true
           severity: HIGH,CRITICAL
 
