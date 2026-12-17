@@ -19,15 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-        
       - name: SonarQube Cloud Scan
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          args: >
-            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
-            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+          SONAR_HOST_URL: https://sonarcloud.io
             
       - name: Trivy Filesystem Scan
         uses: aquasecurity/trivy-action@v0.36.0
