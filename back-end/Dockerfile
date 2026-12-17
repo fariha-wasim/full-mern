@@ -4,12 +4,12 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 COPY . .
 
-RUN npm uninstall -g npm
+ENV NODE_ENV=production
 
 EXPOSE 3000
 
-CMD ["node", "./server"]
+CMD ["npm", "start"]
