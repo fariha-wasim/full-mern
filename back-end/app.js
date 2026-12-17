@@ -78,5 +78,15 @@ app.post('/messages/save', async (req, res) => {
   }
 })
 
+app.get('/health', (req, res) => {
+  const dbReady = mongoose.connection.readyState === 1
+
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? 'ok' : 'unavailable',
+    database: dbReady ? 'connected' : 'disconnected'
+  })
+})
+
+
 // export the express app we created to make it available to other modules
 module.exports = app // CommonJS export style!
